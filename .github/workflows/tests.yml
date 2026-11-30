@@ -7,14 +7,20 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
     steps:
       - name: Скачать код
         uses: actions/checkout@v4
 
-      - name: Установить Python
+      - name: Установить Python ${{ matrix.python-version }}
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python-version }}
+
+      - name: Показать Версии Пайтон
+        run: python -c "import sys; print(sys.version)"
 
       - name: Установить библиотеки
         run: pip install -r requirements.txt
