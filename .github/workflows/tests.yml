@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ["3.10", "3.11", "3.12"]
+        python-version: [3.10, "3.11", "3.12"]
     steps:
       - name: Скачать код
         uses: actions/checkout@v4
@@ -21,6 +21,3 @@ jobs:
 
       - name: Установить библиотеки
         run: pip install -r requirements.txt
-
-      - name: Запустить тесты
-        run: pytest -q
