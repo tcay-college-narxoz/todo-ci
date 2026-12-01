@@ -19,8 +19,5 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Установить библиотеки
-        run: pip install -r .github/workflows/requirements.txt
-
       - name: Запустить тесты
         run: pytest -q
