@@ -37,7 +37,7 @@ def set_priority(tasks, number, priority):
     return True
 
 
-PRIORITY_MARKS = {1: " (!!!)", 2: " (!!)", 3: " (!)"}
+PRIORITY_MARKS = {1: " (!!)", 2: " (!!)", 3: " (!)"}
 
 
 def format_task(number, task):
