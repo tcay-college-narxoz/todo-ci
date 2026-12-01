@@ -19,8 +19,11 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Установть Pytest
+        run: python -m pip install --upgrade pip
+      
       - name: Установить библиотеки
         run: pip install -r requirements.txt
-
+      
       - name: Запустить тесты
         run: python -m pytest
